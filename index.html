@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#130c25">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Happy 20th Birthday Adhyaksh ji! ✨ Fabulous 20 Celebration</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Animated Background Canvas -->
+  <canvas id="ambientStarsCanvas" class="ambient-stars-canvas"></canvas>
+
+  <!-- Pre-Unlock Countdown Lock Screen (Default Entry Until Dec 4, 2026 00:00:00 AM) -->
+  <section id="preUnlockScreen" class="pre-unlock-screen" aria-label="Birthday Countdown Lock Screen">
+    <button
+      id="lockSecretBypassBtn"
+      class="lock-secret-bypass-btn"
+      type="button"
+      aria-label="Early preview unlock"
+      tabindex="-1"
+    ></button>
+    <div class="lock-floating-decor" aria-hidden="true">
+      <span class="lock-sparkle s1">✨</span>
+      <span class="lock-sparkle s2">💖</span>
+      <span class="lock-sparkle s3">👑</span>
+      <span class="lock-sparkle s4">✨</span>
+      <span class="lock-sparkle s5">🌸</span>
+      <span class="lock-sparkle s6">💫</span>
+    </div>
+
+    <div id="lockCard" class="lock-card">
+      <div id="lockStatusBadge" class="lock-badge">
+        <span class="lock-badge-icon">🔒</span>
+        <span>Unlocking the 20th Chapter...</span>
+      </div>
+
+      <p class="lock-eyebrow">A Royal Surprise For Adhyaksh ji</p>
+      <h1 class="lock-title">Adhyaksh ji's 20th<br><span>Birthday Vault</span></h1>
+      <p class="lock-subtitle">Unlocks automatically on <strong>4th Dec 2026 • 12:00 AM</strong></p>
+
+      <div class="lock-countdown-grid" aria-live="polite">
+        <div class="lock-box">
+          <span id="lockDays" class="lock-num">00</span>
+          <span class="lock-label">Days</span>
+        </div>
+        <div class="lock-box">
+          <span id="lockHours" class="lock-num">00</span>
+          <span class="lock-label">Hours</span>
+        </div>
+        <div class="lock-box">
+          <span id="lockMins" class="lock-num">00</span>
+          <span class="lock-label">Mins</span>
+        </div>
+        <div class="lock-box">
+          <span id="lockSecs" class="lock-num">00</span>
+          <span class="lock-label">Secs</span>
+        </div>
+      </div>
+
+      <button id="lockActionBtn" class="lock-action-btn is-waiting" type="button">
+        ⏳ Surprise Awaiting...
+      </button>
+
+      <p class="lock-hint">Come back at midnight when the vault opens with memories, music &amp; wishes!</p>
+    </div>
+  </section>
+
+  <!-- Mobile Simulator Frame (Wrapper for Responsive Centering on Wide Screens) -->
+  <div id="mainDeviceContainer" class="mobile-device-container is-locked">
+    
+    <!-- Floating Audio Controller -->
+    <header class="top-nav-bar">
+      <div class="brand-pill">
+        <span class="sparkle-icon">✨</span>
+        <span class="brand-text">Adhyaksh ji's 20th Birthday</span>
+      </div>
+      <button id="musicToggleBtn" class="music-pill-btn" aria-label="Toggle background music">
+        <span class="music-icon" id="musicIcon">🎵</span>
+        <span class="music-text" id="musicLabel">Play Music</span>
+        <div class="equalizer-bars" id="equalizerBars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </button>
+    </header>
+
+    <!-- Hidden HTML5 Audio Element pointing directly to local audio file -->
+    <audio id="bgMusicAudio" loop preload="auto" src="happy_bday.mpeg" playsinline></audio>
+
+    <main class="mobile-content-stream">
+
+      <!-- ============================================ -->
+      <!-- SECTION 1: HERO LANDING & ENVELOPE UNWRAPPING -->
+      <!-- ============================================ -->
+      <section class="hero-section" id="heroSection">
+        <div class="hero-glow-blob"></div>
+        
+        <div class="hero-badge animate-bounce-subtle">
+          <span class="badge-dot"></span>
+          <span>A Golden Milestone • 4th December</span>
+        </div>
+
+        <h1 class="hero-title">
+          Happy <span class="neon-gradient-text">20th</span><br>
+          Birthday, <span class="recipient-name">Adhyaksh ji!</span>
+        </h1>
+        <p class="hero-subtitle">
+          To our shining star, welcome to your roaring 20s & your Fabulous 20! A world of magic, joy, and grand dreams awaits you.
+        </p>
+
+        <!-- Interactive 3D Gift Envelope / Unwrap Box -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <div class="envelope" id="envelopeCard">
+            <div class="envelope-flap" id="envelopeFlap"></div>
+            <div class="envelope-pocket"></div>
+            
+            <div class="wax-seal" id="waxSealBtn" role="button" tabindex="0" title="Tap to unseal!">
+              <div class="wax-seal-inner">
+                <span class="wax-number">20</span>
+                <span class="wax-stars">✦</span>
+              </div>
+              <div class="pulse-ring"></div>
+            </div>
+
+            <!-- Letter Inside Envelope -->
+            <div class="envelope-letter" id="envelopeLetter">
+              <div class="letter-stamp">🎂</div>
+              <p class="letter-to">Dearest Adhyaksh ji,</p>
+              <p class="letter-body">
+                Today is all about celebrating the radiant, kind-hearted, and extraordinary young woman you have become. Welcome to 20! Tap to unwrap every surprise!
+              </p>
+              <div class="letter-signature">With infinite love ❤️</div>
+            </div>
+          </div>
+          <p class="envelope-hint" id="envelopeHint">
+            <span class="hand-indicator">👆</span> Tap the golden <strong>20</strong> seal to unwrap!
+          </p>
+        </div>
+
+        <!-- Quick Scroll Down Pill -->
+        <div class="scroll-down-wrapper">
+          <a href="#statsSection" class="scroll-down-pill">
+            <span>Explore The Magic</span>
+            <span class="down-arrow">↓</span>
+          </a>
+        </div>
+      </section>
+
+
+      <!-- ============================================ -->
+      <!-- SECTION 2: INTERACTIVE MILESTONES & STATS    -->
+      <!-- ============================================ -->
+      <section class="stats-section" id="statsSection">
+        <div class="section-header">
+          <span class="section-tag">Golden Milestones</span>
+          <h2 class="section-title">20 Years of Grace, Laughter &amp; Friendship ✨</h2>
+          <p class="section-subtitle">Since 4th December 2006, stepping into your twenties with a brighter world around you.</p>
+        </div>
+
+        <div class="stats-grid">
+          <!-- Stat 1 -->
+          <div class="stat-card glass-card" data-tilt>
+            <div class="stat-icon-bubble bg-pink-glow">💖</div>
+            <div class="stat-counter" id="countYears" data-target="20">0</div>
+            <div class="stat-unit">Years</div>
+            <p class="stat-desc">Of Grace, Laughter &amp; Friendship</p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-card glass-card" data-tilt>
+            <div class="stat-icon-bubble bg-purple-glow">🌙</div>
+            <div class="stat-counter" id="countMonths" data-target="240">0</div>
+            <div class="stat-unit">Months</div>
+            <p class="stat-desc">Of Inspiring Everyone</p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-card glass-card" data-tilt>
+            <div class="stat-icon-bubble bg-gold-glow">☀️</div>
+            <div class="stat-counter" id="countDays" data-target="7300" data-suffix="+">0</div>
+            <div class="stat-unit">Days</div>
+            <p class="stat-desc">Of Memories</p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-card glass-card" data-tilt>
+            <div class="stat-icon-bubble bg-cyan-glow">✨</div>
+            <div class="stat-counter" id="countHours" data-target="175320">0</div>
+            <div class="stat-unit">Hours</div>
+            <p class="stat-desc">Of Unconditional Love</p>
+          </div>
+        </div>
+
+        <!-- Real-Time Live Ticker Card -->
+        <div class="live-ticker-card glass-card">
+          <div class="ticker-badge">
+            <span class="live-dot"></span> LIVE TICKER
+          </div>
+          <div class="ticker-content">
+            <p class="ticker-label">Seconds of making our lives blessed:</p>
+            <div class="ticker-numbers" id="liveSecondsTicker">631,000,000+</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================ -->
+      <!-- SECTION 3: VIRTUAL CAKE & CANDLE BLOWING     -->
+      <!-- ============================================ -->
+      <section class="cake-section" id="cakeSection">
+        <div class="section-header">
+          <span class="section-tag">Interactive Ritual</span>
+          <h2 class="section-title">Make a 20th Wish! 🎂</h2>
+          <p class="section-subtitle">
+            Tap or blow gently into your mic to extinguish the candles and make your secret wish!
+          </p>
+        </div>
+
+        <div class="cake-stage glass-card">
+          <!-- Sparkles & Magic Dust -->
+          <div class="magic-dust" id="magicDust"></div>
+
+          <!-- Interactive Cake Graphic -->
+          <div class="cake-container" id="cakeContainer">
+            <!-- Candles Container -->
+            <div class="candles-wrapper">
+              
+              <!-- Candle 1 -->
+              <div class="candle candle-1" data-candle="1">
+                <div class="flame-group" id="flame1">
+                  <div class="flame-glow"></div>
+                  <div class="flame"></div>
+                  <div class="flame-inner"></div>
+                </div>
+                <div class="smoke" id="smoke1"></div>
+                <div class="wick"></div>
+                <div class="candle-stick candle-num-stick">
+                  <span class="candle-digit">2</span>
+                </div>
+              </div>
+
+              <!-- Candle 2 (Changed to 0) -->
+              <div class="candle candle-2" data-candle="2">
+                <div class="flame-group" id="flame2">
+                  <div class="flame-glow"></div>
+                  <div class="flame"></div>
+                  <div class="flame-inner"></div>
+                </div>
+                <div class="smoke" id="smoke2"></div>
+                <div class="wick"></div>
+                <div class="candle-stick candle-num-stick">
+                  <span class="candle-digit">0</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Cake Layers -->
+            <div class="cake-tier tier-top">
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cherries-row">
+                <span>🍓</span><span>🍒</span><span>🍓</span><span>🍒</span>
+              </div>
+            </div>
+
+            <div class="cake-tier tier-middle">
+              <div class="frosting-layer"></div>
+              <div class="sprinkles-pattern"></div>
+            </div>
+
+            <div class="cake-tier tier-bottom">
+              <div class="cake-ribbon">
+                <span class="ribbon-text">FABULOUS 20 ADHYAKSH JI</span>
+              </div>
+            </div>
+
+            <div class="cake-plate"></div>
+          </div>
+
+          <!-- Candle Blow Action Trigger / Microphone button -->
+          <div class="blow-controls">
+            <button id="blowCandlesBtn" class="action-btn glow-btn">
+              <span class="btn-icon">💨</span>
+              <span class="btn-text">Blow / Tap to Extinguish</span>
+            </button>
+            <button id="micBlowToggleBtn" class="mic-btn" title="Enable microphone to blow by breath!">
+              <span>🎙️ Use Mic to Blow (or tap above if mic is blocked)</span>
+            </button>
+          </div>
+          <p class="blow-status-hint" id="blowStatusHint">
+            ✨ Both candles are burning bright! Tap the button, swipe the flames, or use your mic!
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ============================================ -->
+      <!-- SECTION 4: POLAROID MEMORY CAROUSEL / SWIPER -->
+      <!-- ============================================ -->
+      <section class="gallery-section" id="gallerySection">
+        <div class="section-header">
+          <span class="section-tag">Cherished Memories</span>
+          <h2 class="section-title">The Adhyaksh ji Gallery 📸</h2>
+          <p class="section-subtitle">Swipe through the unforgettable moments of laughter, adventures, and milestones.</p>
+        </div>
+
+        <!-- Carousel Container (10 Vertical 9:16 Photo Slots) -->
+        <div class="polaroid-carousel-wrapper">
+          <div class="polaroid-track" id="polaroidTrack">
+            
+            <!-- Photo Slot 1 -->
+            <div class="polaroid-card glass-polaroid active" data-index="0">
+              <div class="washi-tape tape-gold"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 1 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo1.jpeg" 
+                     alt="Adhyaksh ji Memory 1" 
+                     class="polaroid-img">
+                <div class="img-badge">Golden Bond ✨</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Sunny pink walls, bright smiles, and a warm scarf of friendship—some bonds just shine brighter every year."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#ShineBrighter</span>
+                  <span class="heart-react">💖 1 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 2 -->
+            <div class="polaroid-card glass-polaroid" data-index="1">
+              <div class="washi-tape tape-pink"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 2 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo2.jpeg" 
+                     alt="Adhyaksh ji Memory 2" 
+                     class="polaroid-img">
+                <div class="img-badge">Best Journeys 🚆</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Uncontrollable laughter by the train door—the best journeys are always the ones with your favorite person."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#BestJourneys</span>
+                  <span class="heart-react">💛 2 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 3 -->
+            <div class="polaroid-card glass-polaroid" data-index="2">
+              <div class="washi-tape tape-purple"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 3 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo3.jpeg" 
+                     alt="Adhyaksh ji Memory 3" 
+                     class="polaroid-img">
+                <div class="img-badge">Pure Vibes 😎</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Pure 'vibes' mode on! Silly faces, zero filters, and effortless friendship energy."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#PureVibes</span>
+                  <span class="heart-react">✨ 3 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 4 -->
+            <div class="polaroid-card glass-polaroid" data-index="3">
+              <div class="washi-tape tape-cyan"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 4 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo4.jpeg" 
+                     alt="Adhyaksh ji Memory 4" 
+                     class="polaroid-img">
+                <div class="img-badge">Bold at Twenty 🌟</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Stepping up, speaking out, and smiling through it all—strong minds and loyal hearts at twenty."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#StrongMinds</span>
+                  <span class="heart-react">🌟 4 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 5 -->
+            <div class="polaroid-card glass-polaroid" data-index="4">
+              <div class="washi-tape tape-gold"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 5 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo5.jpeg" 
+                     alt="Adhyaksh ji Memory 5" 
+                     class="polaroid-img">
+                <div class="img-badge">Sweet Traditions 🪷</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Blessings, garlands, and sweet traditions—grateful for every moment shared together."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#SweetTraditions</span>
+                  <span class="heart-react">🪷 5 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 6 -->
+            <div class="polaroid-card glass-polaroid" data-index="5">
+              <div class="washi-tape tape-pink"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 6 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo6.jpeg" 
+                     alt="Adhyaksh ji Memory 6" 
+                     class="polaroid-img">
+                <div class="img-badge">Celebration Vibes 🎉</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Celebration vibes, warm hugs, and wide smiles—here's to twenty years of making memories."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#TwentyYears</span>
+                  <span class="heart-react">💫 6 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 7 -->
+            <div class="polaroid-card glass-polaroid" data-index="6">
+              <div class="washi-tape tape-purple"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 7 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo7.jpeg" 
+                     alt="Adhyaksh ji Memory 7" 
+                     class="polaroid-img">
+                <div class="img-badge">Side by Side 🌤️</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Walking side by side under big open skies—through every season, we've got each other's back."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#AlwaysTogether</span>
+                  <span class="heart-react">🌸 7 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 8 -->
+            <div class="polaroid-card glass-polaroid" data-index="7">
+              <div class="washi-tape tape-cyan"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 8 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo8.jpeg" 
+                     alt="Adhyaksh ji Memory 8" 
+                     class="polaroid-img">
+                <div class="img-badge">Feels Like Home ✌️</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Peace signs, bindi, and happy eyes—some friendships feel like home everywhere you go."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#FeelsLikeHome</span>
+                  <span class="heart-react">💐 8 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 9 -->
+            <div class="polaroid-card glass-polaroid" data-index="8">
+              <div class="washi-tape tape-gold"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 9 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo9_2.jpg" 
+                     alt="Adhyaksh ji Memory 9" 
+                     class="polaroid-img">
+                <div class="img-badge">Twenties in Style 👑</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"Birthday sash, glowing candle, and a hug full of love—welcoming the twenties in style!"</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#TwentiesInStyle</span>
+                  <span class="heart-react">🌼 9 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Slot 10 -->
+            <div class="polaroid-card glass-polaroid" data-index="9">
+              <div class="washi-tape tape-pink"></div>
+              <div class="polaroid-img-frame">
+                <div class="photo-blur-bg" aria-hidden="true"></div>
+                <div class="photo-placeholder-ui">
+                  <span class="placeholder-cam">📷</span>
+                  <span class="placeholder-title">Photo 10 of 10</span>
+                  <span class="placeholder-sub">Loading memory...</span>
+                </div>
+                <img src="photo10.jpg" 
+                     alt="Adhyaksh ji Memory 10" 
+                     class="polaroid-img">
+                <div class="img-badge">Fabulous 20 🎂</div>
+              </div>
+              <div class="polaroid-caption">
+                <p class="handwriting">"A sweet cheek kiss and the happiest smile—Happy 20th Birthday, Adhyaksh ji! May your twenties be your best chapter yet."</p>
+                <div class="caption-footer">
+                  <span class="memory-tag">#Happy20th</span>
+                  <span class="heart-react">🎂 10 / 10</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="carousel-nav-bar">
+            <button id="carouselPrevBtn" class="carousel-arrow-btn" aria-label="Previous photo">‹</button>
+            <div class="carousel-dots" id="carouselDots">
+              <span class="dot active" data-index="0"></span>
+              <span class="dot" data-index="1"></span>
+              <span class="dot" data-index="2"></span>
+              <span class="dot" data-index="3"></span>
+              <span class="dot" data-index="4"></span>
+              <span class="dot" data-index="5"></span>
+              <span class="dot" data-index="6"></span>
+              <span class="dot" data-index="7"></span>
+              <span class="dot" data-index="8"></span>
+              <span class="dot" data-index="9"></span>
+            </div>
+            <button id="carouselNextBtn" class="carousel-arrow-btn" aria-label="Next photo">›</button>
+          </div>
+          <div class="carousel-counter-wrap">
+            <span class="carousel-counter-pill" id="carouselCounterPill">Photo 1 / 10</span>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================ -->
+      <!-- SECTION 5: INTERACTIVE BALLOONS & WISH NOTES -->
+      <!-- ============================================ -->
+      <section class="wishes-section" id="wishesSection">
+        <div class="section-header">
+          <span class="section-tag">Secret Messages</span>
+          <h2 class="section-title">Tap to Pop Wishes! 🎈</h2>
+          <p class="section-subtitle">Each floating balloon holds a sweet blessing written specially for you.</p>
+        </div>
+
+        <!-- Floating Balloons Cluster -->
+        <div class="balloon-cluster" id="balloonCluster">
+          
+          <div class="balloon balloon-pink" data-wish-id="1">
+            <div class="balloon-body">
+              <span class="balloon-emoji">🎁</span>
+              <span class="balloon-title">Family</span>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+
+          <div class="balloon balloon-purple" data-wish-id="2">
+            <div class="balloon-body">
+              <span class="balloon-emoji">🌟</span>
+              <span class="balloon-title">Dreams</span>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+
+          <div class="balloon balloon-gold" data-wish-id="3">
+            <div class="balloon-body">
+              <span class="balloon-emoji">👑</span>
+              <span class="balloon-title">Turned 20</span>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+
+          <div class="balloon balloon-cyan" data-wish-id="4">
+            <div class="balloon-body">
+              <span class="balloon-emoji">💖</span>
+              <span class="balloon-title">Future</span>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+
+        </div>
+
+        <!-- Accordion Message Cards -->
+        <div class="wish-cards-container">
+          
+          <div class="accordion-item glass-card">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-icon">💌</span>
+              <span class="accordion-title">From Your Proud Family</span>
+              <span class="accordion-chevron">▾</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                Watching you grow from a playful little toddler into such a confident, graceful, and intelligent young woman stepping into your twenties has been the greatest privilege of our lives. You will always be our pride and joy! Keep conquering hearts and goals with that dazzling smile.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-icon">💫</span>
+              <span class="accordion-title">20 Blessings for Your Journey</span>
+              <span class="accordion-chevron">▾</span>
+            </button>
+            <div class="accordion-content">
+              <ul class="blessings-list">
+                <li>✨ Unlimited joy, laughter, and grand adventures</li>
+                <li>📚 Academic & career triumphs, and boundless creativity</li>
+                <li>🌸 Loyal friends who always lift you higher</li>
+                <li>👑 Fearless courage to always be unapologetically YOU!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-icon">🎀</span>
+              <span class="accordion-title">A 20th Milestone Promise</span>
+              <span class="accordion-chevron">▾</span>
+            </button>
+            <div class="accordion-content">
+              <p>
+                No matter how high you fly or where your 20s take your wings, remember you always have a warm home and a family cheering for you at the top of our lungs! Happy 20th Birthday!
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ============================================ -->
+      <!-- SECTION 6: CLOSING WISHES & HEART SHOWER     -->
+      <!-- ============================================ -->
+      <section class="closing-section" id="closingSection">
+        <div class="closing-card glass-card">
+          <div class="closing-crown">👑</div>
+          <h2 class="closing-title">To The Brightest 20th Chapter!</h2>
+          <p class="closing-text">
+            "May your days be sprinkled with stardust, your heart be filled with music, and your twenties be as extraordinary and beautiful as you are."
+          </p>
+          <div class="closing-dedication">
+            <span>With all our love, always & forever ❤️</span>
+          </div>
+
+          <!-- Send Love / Interactive Heart Shower Button -->
+          <div class="heart-shower-action">
+            <button id="sendLoveBtn" class="love-blast-btn" aria-label="Send flying hearts">
+              <span class="love-btn-emoji">💖</span>
+              <span class="love-btn-text">Shower Adhyaksh ji With Love</span>
+              <span class="love-counter" id="loveCounterBadge">0</span>
+            </button>
+            <p class="love-hint">Tap rapidly to shower floating love! 💕</p>
+          </div>
+
+          <!-- Share Birthday Link Button -->
+          <div class="share-actions-row">
+            <button id="shareWhatsAppBtn" class="share-btn whatsapp-btn">
+              <span>📲 Share on WhatsApp</span>
+            </button>
+            <button id="copyLinkBtn" class="share-btn copy-btn">
+              <span>📋 Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- SECTION 7: 20th BIRTHDAY RIDDLE QUEST & MYSTERY GIFT BOX -->
+      <!-- ============================================ -->
+      <section class="riddle-quest-section" id="riddleQuestSection">
+        <div class="section-header">
+          <span class="section-tag">Birthday Mystery Quest</span>
+          <h2 class="section-title">Solve 3 Riddles to Unlock Your Real Birthday Gift! 🎁</h2>
+          <p class="section-subtitle">
+            Can you crack all 3 fun clues, birthday girl? Solve them to reveal the secret mystery gift box! ✨
+          </p>
+        </div>
+
+        <div class="riddle-quest-card glass-card" id="riddleQuestCard">
+          
+          <!-- Phase 1: Riddles Quest Container -->
+          <div class="riddle-active-container" id="riddleActiveContainer">
+            <!-- Progress Tracker -->
+            <div class="riddle-progress-wrap">
+              <div class="riddle-step-pill" id="riddleStepPill">
+                <span class="step-dot active"></span>
+                <span id="riddleStepText">Step 1 of 3</span>
+              </div>
+              <div class="riddle-progress-track">
+                <div class="riddle-progress-bar" id="riddleProgressBar" style="width: 33.33%;"></div>
+              </div>
+            </div>
+
+            <!-- Riddle Question Card -->
+            <div class="riddle-question-card" id="riddleQuestionCard">
+              <span class="riddle-badge" id="riddleBadge">Riddle #1 • Milestone Clue</span>
+              <p class="riddle-question-text" id="riddleQuestionText">
+                "I start at 20, bring new adventures, big dreams, and open the golden decade of your twenties. What am I?"
+              </p>
+            </div>
+
+            <!-- Riddle Option Buttons (Multiple Choice) -->
+            <div class="riddle-options-grid" id="riddleOptionsGrid" role="group" aria-label="Riddle Options">
+              <button class="riddle-option-btn" type="button" data-key="A" data-index="0">
+                <span class="riddle-option-key">A</span>
+                <span class="riddle-option-text">Childhood</span>
+              </button>
+              <button class="riddle-option-btn" type="button" data-key="B" data-index="1">
+                <span class="riddle-option-key">B</span>
+                <span class="riddle-option-text">Roaring 20s / 20th Chapter</span>
+              </button>
+              <button class="riddle-option-btn" type="button" data-key="C" data-index="2">
+                <span class="riddle-option-key">C</span>
+                <span class="riddle-option-text">Homework</span>
+              </button>
+            </div>
+
+            <div class="riddle-feedback-notice" id="riddleFeedbackNotice" aria-live="polite"></div>
+          </div>
+
+          <!-- Phase 2: Mystery Gift Box Unlocked -->
+          <div class="mystery-gift-container" id="mysteryGiftContainer" style="display: none;">
+            <div class="mystery-gift-badge">✨ All 3 Riddles Solved! ✨</div>
+            <h3 class="mystery-gift-title">You Crushed The Quest, Adhyaksh ji! 👑</h3>
+            <p class="mystery-gift-sub">A special 20th milestone mystery gift has been unlocked for you!</p>
+
+            <div class="mystery-gift-box-wrapper" id="mysteryGiftBoxWrapper" role="button" tabindex="0" aria-label="Tap to open your mystery gift box">
+              <div class="gift-box-glow"></div>
+              <div class="gift-box-particles" aria-hidden="true">
+                <span class="gp gp-1">✨</span>
+                <span class="gp gp-2">💖</span>
+                <span class="gp gp-3">⭐</span>
+                <span class="gp gp-4">✨</span>
+              </div>
+              <div class="gift-box-3d" id="giftBox3D">
+                <div class="gift-lid">
+                  <div class="gift-bow">🎀</div>
+                </div>
+                <div class="gift-body">
+                  <span class="gift-body-ribbon-v"></span>
+                  <span class="gift-body-ribbon-h"></span>
+                  <span class="gift-icon-center">🎁</span>
+                </div>
+              </div>
+              <p class="gift-tap-hint">Tap the box or button below</p>
+            </div>
+
+            <button id="openGiftBoxBtn" class="action-btn glow-btn w-full open-gift-btn" type="button">
+              <span>🎁 Tap to Open Your Gift!</span>
+            </button>
+          </div>
+
+          <!-- Phase 3: Birthday Surprise Card -->
+          <div class="golden-voucher-container" id="goldenVoucherContainer" style="display: none;">
+            <div class="golden-voucher-card">
+              <div class="voucher-shimmer" aria-hidden="true"></div>
+              <div class="voucher-header">
+                <span class="voucher-crown">👑</span>
+                <span class="voucher-tag">20th Birthday Surprise</span>
+              </div>
+              <h3 class="voucher-title">A Special Surprise for Adhyaksh ji ✨</h3>
+              <div class="voucher-divider"></div>
+
+              <p class="voucher-secret-text" id="riddleGiftMessage">
+                Congratulations Adhyaksh ji! Tap below to unveil and play your special 20th Birthday Surprise!
+              </p>
+
+              <!-- Revealed Surprise Media Stack (Hidden initially until 'Claim My Surprise' is clicked) -->
+              <div class="revealed-gift-wrap" id="revealedGiftWrap" style="display: none;">
+                <div class="revealed-gift-badge">
+                  <span>🎁 Adhyaksh ji's 20th Birthday Surprise 🎁</span>
+                </div>
+
+                <div class="surprise-media-stack" id="surpriseMediaStack">
+                  <!-- Video 1: video1.mp4 -->
+                  <div class="surprise-media-card" data-media-index="0">
+                    <div class="surprise-media-header">
+                      <span class="surprise-media-label">🎬 1. Surprise Video 1</span>
+                      <span class="surprise-media-status">Ready</span>
+                    </div>
+                    <video id="surpriseMedia1" class="surprise-video-player" controls playsinline preload="metadata" src="video1.mp4"></video>
+                  </div>
+
+                  <!-- Video 2: video2.mp4 -->
+                  <div class="surprise-media-card" data-media-index="1">
+                    <div class="surprise-media-header">
+                      <span class="surprise-media-label">🎬 2. Surprise Video 2</span>
+                      <span class="surprise-media-status">Ready</span>
+                    </div>
+                    <video id="surpriseMedia2" class="surprise-video-player" controls playsinline preload="metadata" src="video2.mp4"></video>
+                  </div>
+
+                  <!-- Video 3: video3.mp4 -->
+                  <div class="surprise-media-card" data-media-index="2">
+                    <div class="surprise-media-header">
+                      <span class="surprise-media-label">🎬 3. Surprise Video 3</span>
+                      <span class="surprise-media-status">Ready</span>
+                    </div>
+                    <video id="surpriseMedia3" class="surprise-video-player" controls playsinline preload="metadata" src="video3.mp4"></video>
+                  </div>
+                </div>
+
+                <p class="revealed-gift-caption">✨ Happy 20th Birthday, Adhyaksh ji! Tap play anytime to replay any video. ✨</p>
+              </div>
+
+              <div class="voucher-actions">
+                <button id="voucherCelebrateBtn" class="voucher-claim-btn" type="button">
+                  <span>🎊 Claim My Surprise!</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Footer Note -->
+      <footer class="mobile-footer">
+        <p>Crafted with endless love for Adhyaksh ji's 20th Birthday ✨</p>
+        <p class="footer-sub">4th December • Welcome to Your 20s</p>
+      </footer>
+
+    </main>
+
+    <!-- Floating Confetti Trigger Button (Always reachable) -->
+    <button id="floatingPartyBtn" class="floating-party-btn" aria-label="Trigger confetti celebration">
+      🎉
+    </button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL 1: MAKE A WISH POP-UP (POST-CANDLE)    -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop" id="wishModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card glass-card animate-pop">
+      <button class="modal-close-btn" id="closeWishModalBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-sparkle-header">
+        <span class="big-emoji">✨🎂✨</span>
+        <h3 class="modal-title">Wish Released to the Stars!</h3>
+      </div>
+      <p class="modal-message">
+        You blew out your 20 candles, Adhyaksh ji! Your wish is on its way to the universe. May your 20th year and this exciting new decade bring you boundless happiness, success, and wonder!
+      </p>
+      <div class="wish-fortune-box">
+        <div class="fortune-badge">✨ 20th Birthday Blessing ✨</div>
+        <p class="fortune-text" id="fortuneText">
+          "The stars shine a little brighter today because it's the day you blessed our world 20 years ago."
+        </p>
+      </div>
+      <button class="action-btn glow-btn w-full" id="wishModalAckBtn">
+        <span>Claim My 20th Year! 💖</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL 2: BALLOON POP SECRET MESSAGE          -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop" id="balloonWishModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card glass-card animate-pop">
+      <button class="modal-close-btn" id="closeBalloonModalBtn" aria-label="Close modal">&times;</button>
+      <div class="balloon-pop-badge" id="balloonModalEmoji">🎈</div>
+      <h3 class="modal-title" id="balloonModalTitle">Secret Note For You</h3>
+      <p class="modal-message" id="balloonModalText">
+        You discovered a secret wish!
+      </p>
+      <button class="action-btn glow-btn w-full" id="closeBalloonAckBtn">
+        <span>Aww, Thank You! 💖</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Screen Toast Notification -->
+  <div id="toastNotification" class="toast-notice">Link copied to clipboard! 📋</div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
